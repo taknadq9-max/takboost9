@@ -1,0 +1,22 @@
+.github/workflows/build.yml
+name: Build takboost9.exe
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      
+uses: actions/checkout@v4
+name: Build with MSVC
+    shell: cmd
+    run: |
+      call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\VsDevCmd.bat" -arch=x64  call "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsDevCmd.bat" -arch=x64  call "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64
+      rc /nologo takboost9.rc
+      cl /nologo /O2 /W3 /DUNICODE /D_UNICODE takboost9.c takboost9.res /link /SUBSYSTEM:WINDOWS /OUT:takboost9.exe psapi.lib
+uses: actions/upload-artifact@v4
+  with:
+    name: takboost9
+    path: takboost9.exe
